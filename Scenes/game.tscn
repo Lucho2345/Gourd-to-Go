@@ -1,0 +1,328 @@
+[gd_scene format=3 uid="uid://dhafcjmkroqya"]
+
+[ext_resource type="PackedScene" uid="uid://0sleqgvely4r" path="res://Scenes/player.tscn" id="1_qxrlw"]
+[ext_resource type="Script" uid="uid://d0tvv5lhrl2bl" path="res://Scripts/game.gd" id="1_wrm1d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5m4o7"]
+size = Vector2(68, 36)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qxrlw"]
+friction = 0.1
+bounce = 0.1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5otaf"]
+size = Vector2(1600, 100)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2be5u"]
+font_size = 50
+
+[node name="Game" type="Node2D" unique_id=945678787]
+script = ExtResource("1_wrm1d")
+
+[node name="Slingshot" type="Node2D" parent="." unique_id=1470963529]
+
+[node name="StartArea" type="Area2D" parent="Slingshot" unique_id=1057353776]
+position = Vector2(0, -130)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Slingshot/StartArea" unique_id=1626853789]
+shape = SubResource("RectangleShape2D_5m4o7")
+
+[node name="LeftPost" type="ColorRect" parent="Slingshot" unique_id=808782543]
+offset_left = -140.0
+offset_top = -200.0
+offset_right = -100.0
+color = Color(0.5499442, 0.42354757, 0.21202487, 1)
+
+[node name="RightPost" type="ColorRect" parent="Slingshot" unique_id=904799135]
+offset_left = 100.0
+offset_top = -100.0
+offset_right = 140.0
+color = Color(0.5499442, 0.42354757, 0.21202487, 1)
+
+[node name="Line2D" type="Line2D" parent="Slingshot" unique_id=1922628680]
+points = PackedVector2Array(-120, -180, 0, -130, 120, -80)
+default_color = Color(0.8275911, 0.5068169, 0.22842854, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Player" parent="." unique_id=1957077947 instance=ExtResource("1_qxrlw")]
+position = Vector2(0, -130)
+freeze = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=655664419]
+position = Vector2(400, -230)
+
+[node name="Ground1" type="StaticBody2D" parent="." unique_id=557158139]
+physics_material_override = SubResource("PhysicsMaterial_qxrlw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground1" unique_id=1250508613]
+position = Vector2(0, 50)
+shape = SubResource("RectangleShape2D_5otaf")
+
+[node name="Surface" type="ColorRect" parent="Ground1" unique_id=471317430]
+offset_left = -800.0
+offset_right = 800.0
+offset_bottom = 21.0
+
+[node name="Underground1" type="ColorRect" parent="Ground1" unique_id=1898811150]
+offset_left = -800.0
+offset_top = 21.0
+offset_right = -700.0
+offset_bottom = 421.0
+color = Color(0.930309, 0.7868635, 0.4615788, 1)
+
+[node name="Underground2" type="ColorRect" parent="Ground1" unique_id=1461789608]
+offset_left = -700.0
+offset_top = 21.0
+offset_right = -600.0
+offset_bottom = 421.0
+color = Color(0.8446986, 0.6913629, 0.32310694, 1)
+
+[node name="Underground3" type="ColorRect" parent="Ground1" unique_id=740187378]
+offset_left = -600.0
+offset_top = 21.0
+offset_right = -500.0
+offset_bottom = 421.0
+color = Color(0.930309, 0.7868635, 0.4615788, 1)
+
+[node name="Underground4" type="ColorRect" parent="Ground1" unique_id=295899439]
+offset_left = -500.0
+offset_top = 21.0
+offset_right = -400.0
+offset_bottom = 421.0
+color = Color(0.8446986, 0.6913629, 0.32310694, 1)
+
+[node name="Underground5" type="ColorRect" parent="Ground1" unique_id=540165209]
+offset_left = -400.0
+offset_top = 21.0
+offset_right = -300.0
+offset_bottom = 421.0
+color = Color(0.930309, 0.7868635, 0.4615788, 1)
+
+[node name="Underground6" type="ColorRect" parent="Ground1" unique_id=1714200831]
+offset_left = -300.0
+offset_top = 21.0
+offset_right = -200.0
+offset_bottom = 421.0
+color = Color(0.8446986, 0.6913629, 0.32310694, 1)
+
+[node name="Underground7" type="ColorRect" parent="Ground1" unique_id=312855219]
+offset_left = -200.0
+offset_top = 21.0
+offset_right = -100.0
+offset_bottom = 421.0
+color = Color(0.930309, 0.7868635, 0.4615788, 1)
+
+[node name="Underground8" type="ColorRect" parent="Ground1" unique_id=1886975443]
+offset_left = -100.0
+offset_top = 21.0
+offset_bottom = 421.0
+color = Color(0.8446986, 0.6913629, 0.32310694, 1)
+
+[node name="Underground9" type="ColorRect" parent="Ground1" unique_id=1341096536]
+offset_top = 21.0
+offset_right = 100.0
+offset_bottom = 421.0
+color = Color(0.930309, 0.7868635, 0.4615788, 1)
+
+[node name="Underground10" type="ColorRect" parent="Ground1" unique_id=518099828]
+offset_left = 100.0
+offset_top = 21.0
+offset_right = 200.0
+offset_bottom = 421.0
+color = Color(0.8446986, 0.6913629, 0.32310694, 1)
+
+[node name="Underground11" type="ColorRect" parent="Ground1" unique_id=447158646]
+offset_left = 200.0
+offset_top = 21.0
+offset_right = 300.0
+offset_bottom = 421.0
+color = Color(0.930309, 0.7868635, 0.4615788, 1)
+
+[node name="Underground12" type="ColorRect" parent="Ground1" unique_id=1334698537]
+offset_left = 300.0
+offset_top = 21.0
+offset_right = 400.0
+offset_bottom = 421.0
+color = Color(0.8446986, 0.6913629, 0.32310694, 1)
+
+[node name="Underground13" type="ColorRect" parent="Ground1" unique_id=1489696596]
+offset_left = 400.0
+offset_top = 21.0
+offset_right = 500.0
+offset_bottom = 421.0
+color = Color(0.930309, 0.7868635, 0.4615788, 1)
+
+[node name="Underground14" type="ColorRect" parent="Ground1" unique_id=490471703]
+offset_left = 500.0
+offset_top = 21.0
+offset_right = 600.0
+offset_bottom = 421.0
+color = Color(0.8446986, 0.6913629, 0.32310694, 1)
+
+[node name="Underground15" type="ColorRect" parent="Ground1" unique_id=1426888011]
+offset_left = 600.0
+offset_top = 21.0
+offset_right = 700.0
+offset_bottom = 421.0
+color = Color(0.930309, 0.7868635, 0.4615788, 1)
+
+[node name="Underground16" type="ColorRect" parent="Ground1" unique_id=1608824391]
+offset_left = 700.0
+offset_top = 21.0
+offset_right = 800.0
+offset_bottom = 421.0
+color = Color(0.8446986, 0.6913629, 0.32310694, 1)
+
+[node name="Ground2" type="StaticBody2D" parent="." unique_id=1917291657]
+position = Vector2(1600, 0)
+physics_material_override = SubResource("PhysicsMaterial_qxrlw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground2" unique_id=401721250]
+position = Vector2(0, 50)
+shape = SubResource("RectangleShape2D_5otaf")
+
+[node name="Surface" type="ColorRect" parent="Ground2" unique_id=1611306612]
+offset_left = -800.0
+offset_right = 800.0
+offset_bottom = 21.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Underground1" type="ColorRect" parent="Ground2" unique_id=428479748]
+offset_left = -800.0
+offset_top = 21.0
+offset_right = -700.0
+offset_bottom = 421.0
+color = Color(0.930309, 0.7868635, 0.4615788, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Underground2" type="ColorRect" parent="Ground2" unique_id=1919669277]
+offset_left = -700.0
+offset_top = 21.0
+offset_right = -600.0
+offset_bottom = 421.0
+color = Color(0.8446986, 0.6913629, 0.32310694, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Underground3" type="ColorRect" parent="Ground2" unique_id=2076009796]
+offset_left = -600.0
+offset_top = 21.0
+offset_right = -500.0
+offset_bottom = 421.0
+color = Color(0.930309, 0.7868635, 0.4615788, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Underground4" type="ColorRect" parent="Ground2" unique_id=1939256393]
+offset_left = -500.0
+offset_top = 21.0
+offset_right = -400.0
+offset_bottom = 421.0
+color = Color(0.8446986, 0.6913629, 0.32310694, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Underground5" type="ColorRect" parent="Ground2" unique_id=1865409634]
+offset_left = -400.0
+offset_top = 21.0
+offset_right = -300.0
+offset_bottom = 421.0
+color = Color(0.930309, 0.7868635, 0.4615788, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Underground6" type="ColorRect" parent="Ground2" unique_id=1001365689]
+offset_left = -300.0
+offset_top = 21.0
+offset_right = -200.0
+offset_bottom = 421.0
+color = Color(0.8446986, 0.6913629, 0.32310694, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Underground7" type="ColorRect" parent="Ground2" unique_id=574428676]
+offset_left = -200.0
+offset_top = 21.0
+offset_right = -100.0
+offset_bottom = 421.0
+color = Color(0.930309, 0.7868635, 0.4615788, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Underground8" type="ColorRect" parent="Ground2" unique_id=1332665035]
+offset_left = -100.0
+offset_top = 21.0
+offset_bottom = 421.0
+color = Color(0.8446986, 0.6913629, 0.32310694, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Underground9" type="ColorRect" parent="Ground2" unique_id=879257922]
+offset_top = 21.0
+offset_right = 100.0
+offset_bottom = 421.0
+color = Color(0.930309, 0.7868635, 0.4615788, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Underground10" type="ColorRect" parent="Ground2" unique_id=1768325377]
+offset_left = 100.0
+offset_top = 21.0
+offset_right = 200.0
+offset_bottom = 421.0
+color = Color(0.8446986, 0.6913629, 0.32310694, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Underground11" type="ColorRect" parent="Ground2" unique_id=464484124]
+offset_left = 200.0
+offset_top = 21.0
+offset_right = 300.0
+offset_bottom = 421.0
+color = Color(0.930309, 0.7868635, 0.4615788, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Underground12" type="ColorRect" parent="Ground2" unique_id=2052544985]
+offset_left = 300.0
+offset_top = 21.0
+offset_right = 400.0
+offset_bottom = 421.0
+color = Color(0.8446986, 0.6913629, 0.32310694, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Underground13" type="ColorRect" parent="Ground2" unique_id=1983290011]
+offset_left = 400.0
+offset_top = 21.0
+offset_right = 500.0
+offset_bottom = 421.0
+color = Color(0.930309, 0.7868635, 0.4615788, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Underground14" type="ColorRect" parent="Ground2" unique_id=153108523]
+offset_left = 500.0
+offset_top = 21.0
+offset_right = 600.0
+offset_bottom = 421.0
+color = Color(0.8446986, 0.6913629, 0.32310694, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Underground15" type="ColorRect" parent="Ground2" unique_id=382512358]
+offset_left = 600.0
+offset_top = 21.0
+offset_right = 700.0
+offset_bottom = 421.0
+color = Color(0.930309, 0.7868635, 0.4615788, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Underground16" type="ColorRect" parent="Ground2" unique_id=119910976]
+offset_left = 700.0
+offset_top = 21.0
+offset_right = 800.0
+offset_bottom = 421.0
+color = Color(0.8446986, 0.6913629, 0.32310694, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=2056438897]
+
+[node name="DistanceLabel" type="Label" parent="UI" unique_id=1570036133]
+offset_top = 579.0
+offset_right = 258.0
+offset_bottom = 648.0
+text = "0yds"
+label_settings = SubResource("LabelSettings_2be5u")
+
+[connection signal="mouse_entered" from="Slingshot/StartArea" to="." method="_on_start_area_mouse_entered"]
+[connection signal="mouse_exited" from="Slingshot/StartArea" to="." method="_on_start_area_mouse_exited"]
