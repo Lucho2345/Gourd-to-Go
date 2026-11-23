@@ -13,10 +13,11 @@ config_version=5
 config/name="Gourd to Go"
 run/main_scene="uid://dhafcjmkroqya"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://Art/icon.svg"
 
 [display]
 
+window/size/initial_position_type=3
+window/size/initial_screen=1
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

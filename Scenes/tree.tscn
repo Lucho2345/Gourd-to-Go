@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dmm4swah48bni"]
+
+[ext_resource type="Texture2D" uid="uid://chfgigxqhy8jr" path="res://Art/trunk.svg" id="1_rsuno"]
+[ext_resource type="Texture2D" uid="uid://cgti7s5s8vn3e" path="res://Art/tree-leaves.svg" id="2_l7sa7"]
+
+[node name="Tree" type="Node2D" unique_id=573917464]
+
+[node name="Trunk" type="Sprite2D" parent="." unique_id=1348046452]
+position = Vector2(0, -102)
+texture = ExtResource("1_rsuno")
+
+[node name="Leaves" type="Sprite2D" parent="." unique_id=1266671764]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(-5, -274)
+texture = ExtResource("2_l7sa7")

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="-515.7275 -72.3474 119.771 96.882" width="111.771px" height="88.8817px"><rect x="-515.7275" y="-72.3474" width="119.771" height="96.882" pointer-events="none" aria-hidden="true" data-svg-saver-boundary="true" data-svg-saver-original-viewbox="-511.7275 -68.3474 111.771 88.882" fill="#000" fill-opacity="0" stroke="none"/>
+  <g transform="matrix(1, 0, 0, 1, -657.6704711914062, -228.95034790039062)">
+    <rect x="188.363" y="160.603" width="27.403" height="18.188" style="fill: rgb(160, 102, 17); stroke: rgb(0, 0, 0); stroke-width: 8px; stroke-linejoin: round; stroke-linecap: round;"/>
+    <ellipse style="stroke-width: 8px; fill: rgb(250, 161, 30); stroke: rgb(0, 0, 0);" cx="172.441" cy="212.052" rx="26.498" ry="37.433"/>
+    <ellipse style="stroke-width: 8px; fill: rgb(250, 161, 30); stroke: rgb(0, 0, 0);" cx="231.216" cy="212.052" rx="26.498" ry="37.433"/>
+    <ellipse style="stroke-width: 8px; fill: rgb(250, 161, 30); stroke: rgb(0, 0, 0);" cx="201.826" cy="212.052" rx="26.498" ry="37.433"/>
+    <path style="fill: rgb(189, 122, 23);" d="M 199.343 178.669 C 175.783 182.885 170.482 235.57 198.634 245.296 C 190.795 229.379 187.747 196.032 199.343 178.669 Z"/>
+    <path style="stroke-width: 1; fill: rgb(189, 122, 23);" d="M 169.767 178.902 C 146.207 183.118 140.906 235.803 169.058 245.529 C 161.219 229.612 158.171 196.265 169.767 178.902 Z"/>
+  </g>
+</svg>

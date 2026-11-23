@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="-361.225 331.419 49.415 76.3372" width="41.4149px" height="68.337px"><rect x="-361.225" y="331.419" width="49.415" height="76.3372" pointer-events="none" aria-hidden="true" data-svg-saver-boundary="true" data-svg-saver-original-viewbox="-357.225 335.419 41.415 68.3372" fill="#000" fill-opacity="0" stroke="none"/>
+  <g transform="matrix(1, 0, 0, 1, -3.410605131648481e-13, 0)">
+    <path d="M -315.81 371.035 C -315.81 382.403 -325.03 401.619 -336.39 401.619 C -347.76 401.619 -356.98 382.403 -356.98 371.035 C -356.98 359.667 -347.76 360.451 -336.39 360.451 C -325.03 360.451 -315.81 359.667 -315.81 371.035 Z" style="stroke-width: 8px; fill: rgb(240, 57, 57);"/>
+    <ellipse style="fill: rgb(255, 240, 240);" cx="-348.17" cy="371.397" rx="9.055" ry="9.055"/>
+    <ellipse style="fill: rgb(255, 240, 240); stroke-width: 1;" cx="-327.79" cy="380.357" rx="9.055" ry="9.055"/>
+    <path d="M -336.5 395.478 C -336.5 400.479 -354.61 400.479 -354.61 395.478 C -354.61 390.477 -350.55 386.423 -345.55 386.423 C -340.55 386.423 -336.5 390.477 -336.5 395.478 Z" style="fill: rgb(255, 240, 240); stroke-width: 1; transform-box: fill-box; transform-origin: 50% 50%;" transform="matrix(0.707107, 0.707107, -0.707107, 0.707107, 0.000004, -0.000001)"/>
+    <path d="M -315.81 371.035 C -315.81 382.403 -325.03 401.619 -336.39 401.619 C -347.76 401.619 -356.98 382.403 -356.98 371.035 C -356.98 359.667 -347.76 360.451 -336.39 360.451 C -325.03 360.451 -315.81 359.667 -315.81 371.035 Z" style="stroke-width: 8px; stroke: rgb(0, 0, 0); fill: none;"/>
+    <rect x="-345.62" y="335.419" width="17.551" height="23.471" style="stroke: rgb(0, 0, 0); stroke-width: 8px; stroke-linejoin: round; stroke-linecap: round; fill: rgb(255, 240, 240);"/>
+  </g>
+</svg>

@@ -16,5 +16,5 @@ func _process(delta: float) -> void:
 		slam_cooldown = 1 # Reset slam cooldown
 	
 	# If the player stops, reset the game
-	if linear_velocity.length() < 1 and owner.playing:
+	if (linear_velocity.length() < 1 and owner.playing) or global_position.y > 0:
 		get_tree().reload_current_scene()
