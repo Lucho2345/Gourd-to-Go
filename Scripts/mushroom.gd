@@ -11,6 +11,6 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		
 		var tween = create_tween()
 		tween.set_trans(Tween.TRANS_CUBIC)
-		tween.tween_property(self, "scale", Vector2(1, 1.2), 0.1)
 		tween.tween_property(self, "scale", Vector2(1, 0.8), 0.1)
+		tween.tween_property(self, "scale", Vector2(1, 1.2), 0.1)
 		tween.tween_property(self, "scale", Vector2(1, 1), 0.1)

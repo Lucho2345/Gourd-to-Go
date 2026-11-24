@@ -9,6 +9,7 @@ var time_since_last_move: float = 0.0
 
 func _ready() -> void:
 	get_parent().get_node("UI/SlamCooldownBar").max_value = slam_cooldown_max
+	physics_material_override.bounce = Global.bounce_strength
 
 
 func _process(delta: float) -> void:
@@ -18,15 +19,22 @@ func _process(delta: float) -> void:
 	
 	# Slam when theres no cooldown and the player presses slam
 	if slam_cooldown < 0 and Input.is_action_just_pressed("slam") and owner.playing:
-		linear_velocity.y = 1000 # Launch the pumpkin down
-		linear_velocity.x += 300 # Launch the pumpkin right
+		linear_velocity.y = 1000*Global.slam_strength # Launch the pumpkin down
+		linear_velocity.x += 300*Global.slam_strength # Launch the pumpkin right
 		slam_cooldown = slam_cooldown_max # Reset slam cooldown
 	
-	if linear_velocity.length() < 3:
+	if linear_velocity.length() < 3 and !get_parent().slinging:
 		time_since_last_move += delta
 	else:
 		time_since_last_move = 0.0
 	
 	# If the player stops, reset the game
-	if  time_since_last_move > 0.5 and owner.playing or global_position.y > 100:
+	if global_position.x < -200:
+		global_position = Vector2(0, -130)
+		linear_velocity = Vector2.ZERO
+		freeze = true
+		rotation = 0
+	if  (time_since_last_move > 0.5 and !get_parent().slinging and global_position != Vector2(0, -130)) or global_position.y > 100:
 		get_tree().reload_current_scene()
+		if owner.playing:
+			Global.runs += 1

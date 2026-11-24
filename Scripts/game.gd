@@ -21,6 +21,10 @@ var slingHoldPoint: Vector2
 
 func _ready() -> void:
 	$ParallaxBackground.visible = true
+	
+	if Global.runs == 0:
+		$Title.show()
+		$Shop.hide()
 
 
 func _process(delta: float) -> void:
@@ -32,7 +36,7 @@ func _process(delta: float) -> void:
 		var newTree = TREE.instantiate()
 		
 		# Random color
-		newTree.get_node("Leaves").modulate.h = randf_range(0, 0.15)
+		newTree.get_node("Leaves").modulate.h = randf_range(0, 0.12)
 		newTree.get_node("Leaves").modulate.s = randf_range(0.6, 0.8)
 		newTree.get_node("Leaves").modulate.v = randf_range(0.6, 0.8)
 		
@@ -61,15 +65,16 @@ func _process(delta: float) -> void:
 		nextMushroomPos += randi_range(mushroomRange.x + mushroomRange.x*$Player.global_position.x/20000, mushroomRange.y + mushroomRange.y*$Player.global_position.x/20000)
 	
 	# Camera scales
-	var vertical_gap = maxf(100 - $Player.global_position.y + 100, 1.0)
-	var viewport_height = get_viewport_rect().size.y
-	var target_zoom_factor := clampf(viewport_height / vertical_gap, 0.2, 1)
-	
-	#$Camera2D.zoom = lerp($Camera2D.zoom, Vector2.ONE * target_zoom_factor, 3 * delta)
-	$Camera2D.zoom = Vector2.ONE * target_zoom_factor
-	
-	var midpoint_y = clamp(($Player.global_position.y + 100) * 0.5, -500, -230)
-	$Camera2D.global_position = Vector2($Player.global_position.x + 400/target_zoom_factor, midpoint_y)
+	if playing:
+		var vertical_gap = maxf(100 - $Player.global_position.y + 100, 1.0)
+		var viewport_height = get_viewport_rect().size.y
+		var target_zoom_factor := clampf(viewport_height / vertical_gap, 0.2, 1)
+		
+		#$Camera2D.zoom = lerp($Camera2D.zoom, Vector2.ONE * target_zoom_factor, 3 * delta)
+		$Camera2D.zoom = Vector2.ONE * target_zoom_factor
+		
+		var midpoint_y = clamp(($Player.global_position.y + 100) * 0.5, -500, -230)
+		$Camera2D.global_position = Vector2($Player.global_position.x + 400/target_zoom_factor, midpoint_y)
 	
 	# Move ground
 	if $Ground1.global_position.x - $Camera2D.global_position.x < -2400:
@@ -118,9 +123,10 @@ func _process(delta: float) -> void:
 		slinging = true
 		slingHoldPoint = $Player.global_position - get_global_mouse_position()
 	
-	if slinging and Input.is_action_just_released("click") and $Player.global_position.x > -10 and $Player.global_position.y < -120:
+	if slinging and Input.is_action_just_released("click") and $Player.global_position.x > -10 and $Player.global_position.x < 10 and $Player.global_position.y < -120:
 		slinging = false
 		$Player.global_position = Vector2(0, -130)
+		$Player.rotation_degrees = 22.5
 	
 	# Launch
 	if slinging and Input.is_action_just_released("click"):
@@ -129,7 +135,7 @@ func _process(delta: float) -> void:
 		
 		# Set angular velocity to 
 		$Player.angular_velocity = ($Slingshot/StartArea.global_position - $Player.global_position).length()/10
-		$Player.apply_impulse(($Slingshot/StartArea.global_position - $Player.global_position)*20 + Vector2(100, 0))
+		$Player.apply_impulse(($Slingshot/StartArea.global_position - $Player.global_position)*Global.slingshot_strength)
 	
 	if $Player.global_position.x > 10:
 		playing = true
@@ -138,6 +144,13 @@ func _process(delta: float) -> void:
 	for object in get_node("Objects").get_children():
 		if object.global_position.x < global_position.x - 1000:
 			object.queue_free()
+	
+	
+	# Shop
+	if Global.runs == 0:
+		$UI/SlamCooldownBar.show()
+	if playing:
+		$UI/SlamCooldownBar.show()
 
 
 func _on_start_area_mouse_entered() -> void:
