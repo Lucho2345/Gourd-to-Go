@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://0sleqgvely4r"]
 
 [ext_resource type="Script" uid="uid://d0rwp2pka5s4m" path="res://Scripts/player.gd" id="1_cvnsp"]
-[ext_resource type="Texture2D" uid="uid://xufpf2l6r7rc" path="res://Art/pumpkin.svg" id="2_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://pr4qnoyw45uv" path="res://Art/pumpkin.svg" id="2_cvnsp"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qxrlw"]
 bounce = 0.5
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2be5u"]
-radius = 23.999989
-height = 70.0
+radius = 24.0
+height = 59.999985
 
 [node name="Player" type="RigidBody2D" unique_id=1957077947]
 physics_material_override = SubResource("PhysicsMaterial_qxrlw")
@@ -20,6 +20,5 @@ scale = Vector2(0.62921345, 0.6292135)
 texture = ExtResource("2_cvnsp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1121226636]
-position = Vector2(-7.6293945e-06, 1.1444092e-05)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_2be5u")

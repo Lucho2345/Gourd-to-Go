@@ -2,12 +2,19 @@
 
 [ext_resource type="PackedScene" uid="uid://0sleqgvely4r" path="res://Scenes/player.tscn" id="1_qxrlw"]
 [ext_resource type="Script" uid="uid://d0tvv5lhrl2bl" path="res://Scripts/game.gd" id="1_wrm1d"]
+[ext_resource type="Texture2D" uid="uid://jjyw5r8h5lke" path="res://Art/apple-basket.svg" id="3_i6g32"]
 [ext_resource type="Texture2D" uid="uid://o63m7di75wb3" path="res://Art/sky.svg" id="3_wowpa"]
 [ext_resource type="Texture2D" uid="uid://du1ev0gqn0gig" path="res://Art/mountain.svg" id="4_i6g32"]
 [ext_resource type="Texture2D" uid="uid://cysssc8jblmvg" path="res://Art/midground.svg" id="5_1l0tm"]
+[ext_resource type="Texture2D" uid="uid://cwrphlqx1cc0" path="res://Art/title.svg" id="8_h4fw4"]
+[ext_resource type="Texture2D" uid="uid://d0clvrlynkl3m" path="res://Art/mushroom-down.svg" id="8_v158k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5m4o7"]
 size = Vector2(68, 36)
+
+[sub_resource type="Curve" id="Curve_cvnsp"]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.5), 0.0, 0.0, 0, 0]
+point_count = 3
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qxrlw"]
 friction = 0.4
@@ -19,8 +26,48 @@ size = Vector2(1600, 100)
 [sub_resource type="LabelSettings" id="LabelSettings_2be5u"]
 font_size = 50
 
+[sub_resource type="LabelSettings" id="LabelSettings_cvnsp"]
+font_size = 50
+
 [node name="Game" type="Node2D" unique_id=945678787]
 script = ExtResource("1_wrm1d")
+treeRange = Vector2(300, 2000)
+appleRange = Vector2(500, 1000)
+mushroomRange = Vector2(500, 4000)
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1392010440]
+visible = false
+scroll_ignore_camera_zoom = true
+
+[node name="Background" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1843065499]
+scale = Vector2(0.5, 0.5)
+motion_scale = Vector2(0, 0)
+
+[node name="Sky" type="Sprite2D" parent="ParallaxBackground/Background" unique_id=1991017589]
+position = Vector2(1138.3545, 320.25)
+scale = Vector2(1.0160396, 1.0219299)
+texture = ExtResource("3_wowpa")
+
+[node name="Mountains" type="Sprite2D" parent="ParallaxBackground/Background" unique_id=1006705694]
+position = Vector2(1110, 758)
+scale = Vector2(1.6934674, 1.6934674)
+texture = ExtResource("4_i6g32")
+
+[node name="Midground" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1436266668]
+motion_scale = Vector2(0.2, 0.2)
+motion_mirroring = Vector2(1500, 0)
+
+[node name="Midground" type="Sprite2D" parent="ParallaxBackground/Midground" unique_id=1443472166]
+position = Vector2(624, 536.00006)
+scale = Vector2(0.875, 0.875)
+texture = ExtResource("5_1l0tm")
+
+[node name="Title" type="Sprite2D" parent="." unique_id=480904976]
+position = Vector2(374.13794, -384)
+scale = Vector2(1.4367816, 1.4367816)
+texture = ExtResource("8_h4fw4")
+
+[node name="Objects" type="Node" parent="." unique_id=353849563]
 
 [node name="Slingshot" type="Node2D" parent="." unique_id=1470963529]
 
@@ -45,13 +92,16 @@ color = Color(0.5499442, 0.42354757, 0.21202487, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="Line2D" type="Line2D" parent="Slingshot" unique_id=1922628680]
-points = PackedVector2Array(-120, -180, 0, -130, 120, -80)
+points = PackedVector2Array(-120, -180, -12, -107, -11, -107, 120, -80)
+width = 20.0
+width_curve = SubResource("Curve_cvnsp")
 default_color = Color(0.8275911, 0.5068169, 0.22842854, 1)
 joint_mode = 2
 begin_cap_mode = 2
 end_cap_mode = 2
 
 [node name="Player" parent="." unique_id=1957077947 instance=ExtResource("1_qxrlw")]
+z_index = 1
 position = Vector2(0, -130)
 rotation = 0.39315706
 freeze = true
@@ -64,6 +114,7 @@ limit_bottom = 92
 
 [node name="Ground1" type="StaticBody2D" parent="." unique_id=557158139]
 physics_material_override = SubResource("PhysicsMaterial_qxrlw")
+metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground1" unique_id=1250508613]
 position = Vector2(0, 50)
@@ -187,6 +238,7 @@ color = Color(0.8446986, 0.6913629, 0.32310694, 1)
 [node name="Ground2" type="StaticBody2D" parent="." unique_id=1917291657]
 position = Vector2(1600, 0)
 physics_material_override = SubResource("PhysicsMaterial_qxrlw")
+metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground2" unique_id=401721250]
 position = Vector2(0, 50)
@@ -327,6 +379,7 @@ metadata/_edit_use_anchors_ = true
 [node name="Ground3" type="StaticBody2D" parent="." unique_id=1449685234]
 position = Vector2(3200, 0)
 physics_material_override = SubResource("PhysicsMaterial_qxrlw")
+metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground3" unique_id=1066884398]
 position = Vector2(0, 50)
@@ -473,29 +526,31 @@ offset_bottom = 648.0
 text = "0yds"
 label_settings = SubResource("LabelSettings_2be5u")
 
-[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1392010440]
-scroll_ignore_camera_zoom = true
+[node name="AppleBasket" type="Sprite2D" parent="UI" unique_id=574274681]
+position = Vector2(47, 55)
+scale = Vector2(0.6438356, 0.64383566)
+texture = ExtResource("3_i6g32")
 
-[node name="Background" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1843065499]
-motion_scale = Vector2(0, 0)
+[node name="AppleCount" type="Label" parent="UI/AppleBasket" unique_id=763132704]
+offset_left = -45.042557
+offset_top = -3.0531921
+offset_right = 54.36171
+offset_bottom = 65.94681
+text = "0"
+label_settings = SubResource("LabelSettings_cvnsp")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Sky" type="Sprite2D" parent="ParallaxBackground/Background" unique_id=1991017589]
-position = Vector2(573, 129)
-texture = ExtResource("3_wowpa")
-
-[node name="Mountains" type="Sprite2D" parent="ParallaxBackground/Background" unique_id=1006705694]
-position = Vector2(619.8543, 325)
-scale = Vector2(1.6934674, 1.6934674)
-texture = ExtResource("4_i6g32")
-
-[node name="Midground" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1436266668]
-motion_scale = Vector2(0.2, 0.2)
-motion_mirroring = Vector2(1500, 0)
-
-[node name="Midground" type="Sprite2D" parent="ParallaxBackground/Midground" unique_id=1443472166]
-position = Vector2(624, 557)
-scale = Vector2(1.7494714, 1.7494714)
-texture = ExtResource("5_1l0tm")
+[node name="SlamCooldownBar" type="TextureProgressBar" parent="UI" unique_id=1119095353]
+offset_left = 1054.0
+offset_top = 16.0
+offset_right = 1095.0
+offset_bottom = 84.0
+scale = Vector2(2, 2)
+step = 0.01
+value = 100.0
+fill_mode = 2
+texture_progress = ExtResource("8_v158k")
 
 [connection signal="mouse_entered" from="Slingshot/StartArea" to="." method="_on_start_area_mouse_entered"]
 [connection signal="mouse_exited" from="Slingshot/StartArea" to="." method="_on_start_area_mouse_exited"]

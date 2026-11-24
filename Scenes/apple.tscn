@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cjmjug2st1epe"]
+
+[ext_resource type="Texture2D" uid="uid://bpkjvwqnuq47k" path="res://Art/apple.svg" id="1_lyte0"]
+[ext_resource type="Script" uid="uid://dvrp6goi4nhlp" path="res://Scripts/apple.gd" id="1_mxla6"]
+[ext_resource type="Texture2D" uid="uid://c620eq5m1q35j" path="res://Art/apple-green.svg" id="2_mxla6"]
+[ext_resource type="Texture2D" uid="uid://bhbe3qo86her7" path="res://Art/apple-gold.svg" id="3_gssal"]
+[ext_resource type="Texture2D" uid="uid://dg8fujqsygkc5" path="res://Art/apple-brown.svg" id="4_4ithp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i6g32"]
+radius = 38.013157
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2be5u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_lyte0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_mxla6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_gssal")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_4ithp")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Apple" type="Node2D" unique_id=378181540]
+script = ExtResource("1_mxla6")
+
+[node name="Apple" type="Area2D" parent="." unique_id=1067569748]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Apple" unique_id=307948007]
+shape = SubResource("CircleShape2D_i6g32")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1062507378]
+position = Vector2(0, -7)
+sprite_frames = SubResource("SpriteFrames_2be5u")
+
+[connection signal="body_entered" from="Apple" to="." method="_on_apple_body_entered"]

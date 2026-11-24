@@ -1,36 +1,31 @@
 extends Node2D
 
 const TREE = preload("uid://dmm4swah48bni")
+const APPLE = preload("uid://cjmjug2st1epe")
+const MUSHROOM = preload("uid://dp0jup6ldv21j")
 
-var playing = false
+var playing: bool = false
 
-var nextTreePos: int = 3000
+var nextTreePos: int = 1500
+var nextApplePos: int = 1800
+var nextMushroomPos: int = 3000
 
-var mouseInStart = false
-var slinging = false
+@export var treeRange = Vector2(0, 100)
+@export var appleRange = Vector2(0, 100)
+@export var mushroomRange = Vector2(0, 100)
+
+var mouseInStart: bool = false
+var slinging: bool = false
 var slingHoldPoint: Vector2
 
 
+func _ready() -> void:
+	$ParallaxBackground.visible = true
+
+
 func _process(delta: float) -> void:
-	# Camera scales
-	var vertical_gap = maxf(100 - $Player.global_position.y + 100, 1.0)
-	var viewport_height = get_viewport_rect().size.y
-	var target_zoom_factor := clampf(viewport_height / vertical_gap, 0.2, 1)
-	
-	#$Camera2D.zoom = lerp($Camera2D.zoom, Vector2.ONE * target_zoom_factor, 3 * delta)
-	$Camera2D.zoom = Vector2.ONE * target_zoom_factor
-	
-	var midpoint_y = clamp(($Player.global_position.y + 100) * 0.5, -500, -230)
-	$Camera2D.global_position = Vector2($Player.global_position.x + 400/target_zoom_factor, midpoint_y)
-	
-	
-	# Move ground
-	if $Ground1.global_position.x - $Camera2D.global_position.x < -1600:
-		$Ground1.global_position.x += 3200
-	if $Ground2.global_position.x - $Camera2D.global_position.x < -1600:
-		$Ground2.global_position.x += 3200
-	if $Ground3.global_position.x - $Camera2D.global_position.x < -1600:
-		$Ground3.global_position.x += 3200
+	# Apple counter update
+	$UI/AppleBasket/AppleCount.text = str(Global.apples)
 	
 	# Tree spawning
 	if $Player.global_position.x + 2000 > nextTreePos:
@@ -47,12 +42,49 @@ func _process(delta: float) -> void:
 		
 		add_child(newTree)
 		
-		nextTreePos += randi_range(500, 2000)
+		nextTreePos += randi_range(treeRange.x, treeRange.y)
+	
+	# Apple spawning
+	if $Player.global_position.x + 2000 > nextApplePos:
+		var newApple = APPLE.instantiate()
+		newApple.global_position = Vector2(nextApplePos, randi_range(-500, -20))
+		add_child(newApple)
+		
+		nextApplePos += randi_range(appleRange.x + appleRange.x*$Player.global_position.x/20000, appleRange.y + appleRange.y*$Player.global_position.x/20000)
+	
+	# Mushroom spawning
+	if $Player.global_position.x + 2000 > nextMushroomPos:
+		var newMushroom = MUSHROOM.instantiate()
+		newMushroom.global_position = Vector2(nextMushroomPos, 0)
+		add_child(newMushroom)
+		
+		nextMushroomPos += randi_range(mushroomRange.x + mushroomRange.x*$Player.global_position.x/20000, mushroomRange.y + mushroomRange.y*$Player.global_position.x/20000)
+	
+	# Camera scales
+	var vertical_gap = maxf(100 - $Player.global_position.y + 100, 1.0)
+	var viewport_height = get_viewport_rect().size.y
+	var target_zoom_factor := clampf(viewport_height / vertical_gap, 0.2, 1)
+	
+	#$Camera2D.zoom = lerp($Camera2D.zoom, Vector2.ONE * target_zoom_factor, 3 * delta)
+	$Camera2D.zoom = Vector2.ONE * target_zoom_factor
+	
+	var midpoint_y = clamp(($Player.global_position.y + 100) * 0.5, -500, -230)
+	$Camera2D.global_position = Vector2($Player.global_position.x + 400/target_zoom_factor, midpoint_y)
+	
+	# Move ground
+	if $Ground1.global_position.x - $Camera2D.global_position.x < -2400:
+		$Ground1.global_position.x += 4000
+	if $Ground2.global_position.x - $Camera2D.global_position.x < -2400:
+		$Ground2.global_position.x += 4000
+	if $Ground3.global_position.x - $Camera2D.global_position.x < -2400:
+		$Ground3.global_position.x += 4000
 	
 	# Distance label
 	$UI/DistanceLabel.text = str(clamp(int(floor($Player.global_position.x/100)), 0, 99999999999999999)) + "yds" # Sets label to distance in yards (100px = 1yd)
 	
-	# Slingshot
+	#   ---------------   #
+	# ---- Slingshot ---- #
+	#   ---------------   #
 	if slinging:
 		# Move player to where the mouse is
 		$Player.global_position = get_global_mouse_position() + slingHoldPoint
@@ -70,9 +102,17 @@ func _process(delta: float) -> void:
 		else:
 			$Player.rotation_degrees = 22.5
 		
-		$Slingshot/Line2D.set_point_position(1, $Player.global_position)
+		if ($Slingshot/StartArea.global_position - $Player.global_position).length() > 10:
+			# Make the line look pretty
+			var sling_vect: Vector2 = ($Player.global_position - $Slingshot/StartArea.global_position).normalized()
+			$Slingshot/Line2D.set_point_position(1, $Player.global_position + sling_vect * 30 - sling_vect.orthogonal() * 20)
+			$Slingshot/Line2D.set_point_position(2, $Player.global_position + sling_vect * 30 + sling_vect.orthogonal() * 20)
+		else:
+			$Slingshot/Line2D.set_point_position(1, lerp($Slingshot/Line2D.get_point_position(1), Vector2(-12, -107), 0.2))
+			$Slingshot/Line2D.set_point_position(2, lerp($Slingshot/Line2D.get_point_position(1), Vector2(-11, -107), 0.2))
 	else:
-		$Slingshot/Line2D.set_point_position(1, lerp($Slingshot/Line2D.get_point_position(1), Vector2(0, -130), 0.2))
+		$Slingshot/Line2D.set_point_position(1, lerp($Slingshot/Line2D.get_point_position(1), Vector2(-12, -107), 0.2))
+		$Slingshot/Line2D.set_point_position(2, lerp($Slingshot/Line2D.get_point_position(1), Vector2(-11, -107), 0.2))
 	
 	if mouseInStart and Input.is_action_just_pressed("click"):
 		slinging = true
@@ -82,13 +122,22 @@ func _process(delta: float) -> void:
 		slinging = false
 		$Player.global_position = Vector2(0, -130)
 	
+	# Launch
 	if slinging and Input.is_action_just_released("click"):
 		slinging = false
 		$Player.freeze = false
+		
+		# Set angular velocity to 
+		$Player.angular_velocity = ($Slingshot/StartArea.global_position - $Player.global_position).length()/10
 		$Player.apply_impulse(($Slingshot/StartArea.global_position - $Player.global_position)*20 + Vector2(100, 0))
 	
 	if $Player.global_position.x > 10:
 		playing = true
+	
+	# Delete all apples, trees, mushrooms that are behind the player
+	for object in get_node("Objects").get_children():
+		if object.global_position.x < global_position.x - 1000:
+			object.queue_free()
 
 
 func _on_start_area_mouse_entered() -> void:
