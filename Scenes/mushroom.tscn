@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b67kua4t6jim2" path="res://Art/mushroom.svg" id="2_e0au5"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2be5u"]
-radius = 29.0
+radius = 42.0
 height = 210.0
 
 [node name="Mushroom" type="Node2D" unique_id=682728228]

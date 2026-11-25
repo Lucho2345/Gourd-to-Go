@@ -12,6 +12,8 @@ height = 59.999985
 
 [node name="Player" type="RigidBody2D" unique_id=1957077947]
 physics_material_override = SubResource("PhysicsMaterial_qxrlw")
+contact_monitor = true
+max_contacts_reported = 1
 script = ExtResource("1_cvnsp")
 
 [node name="Pumpkin" type="Sprite2D" parent="." unique_id=244778668]
@@ -22,3 +24,5 @@ texture = ExtResource("2_cvnsp")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1121226636]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_2be5u")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

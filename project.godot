@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 [autoload]
 
 Global="*uid://dgtl6osjrkyvs"
+AudioManager="*uid://c4x20nj62eysd"
 
 [display]
 

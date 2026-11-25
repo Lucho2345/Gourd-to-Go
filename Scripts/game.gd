@@ -17,6 +17,7 @@ var nextMushroomPos: int = 3000
 var mouseInStart: bool = false
 var slinging: bool = false
 var slingHoldPoint: Vector2
+var lastSlingPos: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
@@ -25,6 +26,9 @@ func _ready() -> void:
 	if Global.runs == 0:
 		$Title.show()
 		$Shop.hide()
+	
+	$Title.show()
+	$Shop.hide()
 
 
 func _process(delta: float) -> void:
@@ -32,7 +36,7 @@ func _process(delta: float) -> void:
 	$UI/AppleBasket/AppleCount.text = str(Global.apples)
 	
 	# Tree spawning
-	if $Player.global_position.x + 2000 > nextTreePos:
+	if $Player.global_position.x + 6000 > nextTreePos:
 		var newTree = TREE.instantiate()
 		
 		# Random color
@@ -49,7 +53,7 @@ func _process(delta: float) -> void:
 		nextTreePos += randi_range(treeRange.x, treeRange.y)
 	
 	# Apple spawning
-	if $Player.global_position.x + 2000 > nextApplePos:
+	if $Player.global_position.x + 6000 > nextApplePos:
 		var newApple = APPLE.instantiate()
 		newApple.global_position = Vector2(nextApplePos, randi_range(-500, -20))
 		add_child(newApple)
@@ -57,7 +61,7 @@ func _process(delta: float) -> void:
 		nextApplePos += randi_range(appleRange.x + appleRange.x*$Player.global_position.x/20000, appleRange.y + appleRange.y*$Player.global_position.x/20000)
 	
 	# Mushroom spawning
-	if $Player.global_position.x + 2000 > nextMushroomPos:
+	if $Player.global_position.x + 6000 > nextMushroomPos:
 		var newMushroom = MUSHROOM.instantiate()
 		newMushroom.global_position = Vector2(nextMushroomPos, 0)
 		add_child(newMushroom)
@@ -91,6 +95,11 @@ func _process(delta: float) -> void:
 	# ---- Slingshot ---- #
 	#   ---------------   #
 	if slinging:
+		if (lastSlingPos - $Player.global_position).length() > 1:
+			AudioManager.get_node("Pull").volume_db = clamp(($Slingshot/StartArea.global_position - $Player.global_position).length(), 0, 10) - 20
+			AudioManager.get_node("Pull").play()
+		lastSlingPos = $Player.global_position
+		
 		# Move player to where the mouse is
 		$Player.global_position = get_global_mouse_position() + slingHoldPoint
 		
@@ -133,10 +142,13 @@ func _process(delta: float) -> void:
 		slinging = false
 		$Player.freeze = false
 		
-		# Set angular velocity to 
+		# Set angular velocity to a value dependant on launch speed
 		$Player.angular_velocity = ($Slingshot/StartArea.global_position - $Player.global_position).length()/10
+		
+		# Launch
 		$Player.apply_impulse(($Slingshot/StartArea.global_position - $Player.global_position)*Global.slingshot_strength)
-	
+		
+		AudioManager.get_node("Launch").play()
 	if $Player.global_position.x > 10:
 		playing = true
 	

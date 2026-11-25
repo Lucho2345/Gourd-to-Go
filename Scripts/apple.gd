@@ -17,3 +17,4 @@ func _on_apple_body_entered(body: Node2D) -> void:
 		queue_free()
 		# Give 1 apple if its a normal apple, 5 if its a green apple
 		Global.apples += 1 + 4*$AnimatedSprite2D.frame
+		AudioManager.get_node("Eat").play()

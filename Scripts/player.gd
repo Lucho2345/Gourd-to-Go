@@ -4,6 +4,7 @@ var slam_cooldown: float = 0
 var slam_cooldown_max: float = 1500
 
 var x_last = 0
+var last_speed = 0
 
 var time_since_last_move: float = 0.0
 
@@ -22,6 +23,8 @@ func _process(delta: float) -> void:
 		linear_velocity.y = 1000*Global.slam_strength # Launch the pumpkin down
 		linear_velocity.x += 300*Global.slam_strength # Launch the pumpkin right
 		slam_cooldown = slam_cooldown_max # Reset slam cooldown
+		
+		AudioManager.get_node("Slam").play()
 	
 	if linear_velocity.length() < 3 and !get_parent().slinging:
 		time_since_last_move += delta
@@ -38,3 +41,11 @@ func _process(delta: float) -> void:
 		get_tree().reload_current_scene()
 		if owner.playing:
 			Global.runs += 1
+
+func _physics_process(delta: float) -> void:
+	last_speed = linear_velocity.length()
+
+func _on_body_entered(body: Node) -> void:
+	if last_speed > 200.0:
+		AudioManager.get_node("Thud").volume_db = clamp((last_speed-100)/100, -10, 20) - 20
+		AudioManager.get_node("Thud").play()

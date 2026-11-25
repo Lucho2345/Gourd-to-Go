@@ -1,7 +1,7 @@
 extends Node
 
 var apples: int = 0
-var runs: int = 1
+var runs: int = 0
 
 var slam_strength: float = 1.0
 var slingshot_strength: float = 20

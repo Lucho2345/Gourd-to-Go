@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://c4x20nj62eysd"]
+
+[ext_resource type="AudioStream" uid="uid://ivxub4oaqhgk" path="res://Audio/boing2.mp3" id="2_hhwve"]
+[ext_resource type="AudioStream" uid="uid://bu06icgswvdcp" path="res://Audio/boing3.mp3" id="3_mjqhu"]
+[ext_resource type="AudioStream" uid="uid://b2jabsdbs5b8t" path="res://Audio/boing1.mp3" id="5_5kf6k"]
+[ext_resource type="AudioStream" uid="uid://bj2wswmhk1ihg" path="res://Audio/thud1.mp3" id="5_mjqhu"]
+[ext_resource type="AudioStream" uid="uid://bbtkp7xn0ce6k" path="res://Audio/thud2.mp3" id="6_5kf6k"]
+[ext_resource type="AudioStream" uid="uid://cd356ki0fa6ww" path="res://Audio/slam1.mp3" id="6_tnn7g"]
+[ext_resource type="AudioStream" uid="uid://c8q3tkq738u6v" path="res://Audio/slam2.mp3" id="7_lwpe1"]
+[ext_resource type="AudioStream" uid="uid://d2tx2nlygdd55" path="res://Audio/eat1.mp3" id="8_lwpe1"]
+[ext_resource type="AudioStream" uid="uid://b4k6ksc6a3rh2" path="res://Audio/eat2.mp3" id="9_jmilc"]
+[ext_resource type="AudioStream" uid="uid://do7ac8euq5ssc" path="res://Audio/eat3.mp3" id="10_5nrbi"]
+[ext_resource type="AudioStream" uid="uid://iub7yexao5cy" path="res://Audio/pull1.mp3" id="11_pn88s"]
+[ext_resource type="AudioStream" uid="uid://3qosyy5lkg11" path="res://Audio/pull2.mp3" id="12_pn88s"]
+[ext_resource type="AudioStream" uid="uid://cjw6vwugv7mfo" path="res://Audio/launch.mp3" id="13_fasow"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tnn7g"]
+streams_count = 3
+stream_0/stream = ExtResource("5_5kf6k")
+stream_1/stream = ExtResource("2_hhwve")
+stream_2/stream = ExtResource("3_mjqhu")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_2be5u"]
+random_pitch = 1.0594631
+random_volume_offset_db = 5.0
+streams_count = 2
+stream_0/stream = ExtResource("5_mjqhu")
+stream_1/stream = ExtResource("6_5kf6k")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_5otaf"]
+streams_count = 2
+stream_0/stream = ExtResource("6_tnn7g")
+stream_1/stream = ExtResource("7_lwpe1")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_5m4o7"]
+streams_count = 3
+stream_0/stream = ExtResource("8_lwpe1")
+stream_1/stream = ExtResource("9_jmilc")
+stream_2/stream = ExtResource("10_5nrbi")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_r5y2r"]
+random_pitch = 1.0594631
+random_volume_offset_db = 5.0
+streams_count = 2
+stream_0/stream = ExtResource("11_pn88s")
+stream_1/stream = ExtResource("12_pn88s")
+
+[node name="AudioManager" type="Node" unique_id=1432993990]
+
+[node name="Boing" type="AudioStreamPlayer" parent="." unique_id=143116197]
+stream = SubResource("AudioStreamRandomizer_tnn7g")
+
+[node name="Thud" type="AudioStreamPlayer" parent="." unique_id=1812252145]
+stream = SubResource("AudioStreamRandomizer_2be5u")
+
+[node name="Slam" type="AudioStreamPlayer" parent="." unique_id=149784098]
+stream = SubResource("AudioStreamRandomizer_5otaf")
+volume_db = -10.0
+
+[node name="Eat" type="AudioStreamPlayer" parent="." unique_id=1637237620]
+stream = SubResource("AudioStreamRandomizer_5m4o7")
+volume_db = -20.0
+
+[node name="Pull" type="AudioStreamPlayer" parent="." unique_id=2023747261]
+stream = SubResource("AudioStreamRandomizer_r5y2r")
+volume_db = -10.0
+max_polyphony = 5
+
+[node name="Launch" type="AudioStreamPlayer" parent="." unique_id=526187474]
+stream = ExtResource("13_fasow")
