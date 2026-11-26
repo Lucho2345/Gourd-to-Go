@@ -3,16 +3,19 @@ extends Node2D
 const TREE = preload("uid://dmm4swah48bni")
 const APPLE = preload("uid://cjmjug2st1epe")
 const MUSHROOM = preload("uid://dp0jup6ldv21j")
+const HAY = preload("uid://guw5y7sqwlhh")
 
 var playing: bool = false
 
 var nextTreePos: int = 1500
 var nextApplePos: int = 1800
 var nextMushroomPos: int = 3000
+var nextHayPos: int = 4000
 
 @export var treeRange = Vector2(0, 100)
 @export var appleRange = Vector2(0, 100)
 @export var mushroomRange = Vector2(0, 100)
+@export var hayRange = Vector2(0, 100)
 
 var mouseInStart: bool = false
 var slinging: bool = false
@@ -67,6 +70,14 @@ func _process(delta: float) -> void:
 		add_child(newMushroom)
 		
 		nextMushroomPos += randi_range(mushroomRange.x + mushroomRange.x*$Player.global_position.x/20000, mushroomRange.y + mushroomRange.y*$Player.global_position.x/20000)
+	
+	# Hay spawning
+	if $Player.global_position.x + 6000 > nextHayPos:
+		var newHay = HAY.instantiate()
+		newHay.global_position = Vector2(nextHayPos, 0)
+		add_child(newHay)
+		
+		nextHayPos += randi_range(hayRange.x + hayRange.x*$Player.global_position.x/20000, hayRange.y + hayRange.y*$Player.global_position.x/20000)
 	
 	# Camera scales
 	if playing:

@@ -44,7 +44,8 @@ font_size = 50
 script = ExtResource("1_wrm1d")
 treeRange = Vector2(300, 2000)
 appleRange = Vector2(300, 600)
-mushroomRange = Vector2(500, 4000)
+mushroomRange = Vector2(500, 3000)
+hayRange = Vector2(800, 5000)
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1392010440]
 visible = false
@@ -203,6 +204,7 @@ limit_top = -3972
 limit_bottom = 92
 
 [node name="Ground1" type="StaticBody2D" parent="." unique_id=557158139]
+z_index = 1
 physics_material_override = SubResource("PhysicsMaterial_qxrlw")
 metadata/_edit_group_ = true
 
@@ -326,6 +328,7 @@ offset_bottom = 421.0
 color = Color(0.8446986, 0.6913629, 0.32310694, 1)
 
 [node name="Ground2" type="StaticBody2D" parent="." unique_id=1917291657]
+z_index = 1
 position = Vector2(1600, 0)
 physics_material_override = SubResource("PhysicsMaterial_qxrlw")
 metadata/_edit_group_ = true
@@ -467,6 +470,7 @@ color = Color(0.8446986, 0.6913629, 0.32310694, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="Ground3" type="StaticBody2D" parent="." unique_id=1449685234]
+z_index = 1
 position = Vector2(3200, 0)
 physics_material_override = SubResource("PhysicsMaterial_qxrlw")
 metadata/_edit_group_ = true

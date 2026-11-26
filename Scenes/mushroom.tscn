@@ -9,6 +9,7 @@ height = 210.0
 
 [node name="Mushroom" type="Node2D" unique_id=682728228]
 script = ExtResource("1_0q7t7")
+metadata/mushroom = true
 
 [node name="Mushroom" type="Sprite2D" parent="." unique_id=755312898]
 texture = ExtResource("2_e0au5")

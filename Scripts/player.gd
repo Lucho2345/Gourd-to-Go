@@ -49,3 +49,6 @@ func _on_body_entered(body: Node) -> void:
 	if last_speed > 200.0:
 		AudioManager.get_node("Thud").volume_db = clamp((last_speed-100)/100, -10, 20) - 20
 		AudioManager.get_node("Thud").play()
+	
+	if body.has_meta("hay") and linear_velocity.length() > 100:
+		linear_velocity *= 0.5
