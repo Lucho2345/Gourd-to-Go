@@ -6,6 +6,8 @@ var slam_cooldown_max: float = 1500
 var x_last = 0
 var last_speed = 0
 
+var lost = false
+
 var time_since_last_move: float = 0.0
 
 func _ready() -> void:
@@ -37,8 +39,9 @@ func _process(delta: float) -> void:
 		linear_velocity = Vector2.ZERO
 		freeze = true
 		rotation = 0
-	if  (time_since_last_move > 0.5 and !get_parent().slinging and global_position != Vector2(0, -130)) or global_position.y > 100:
-		get_tree().reload_current_scene()
+	if  ((time_since_last_move > 0.5 and !get_parent().slinging and global_position != Vector2(0, -130)) or global_position.y > 100) and !lost:
+		lost = true
+		SceneTransition.change_scene("Restart")
 		if owner.playing:
 			Global.runs += 1
 

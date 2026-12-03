@@ -1,14 +1,13 @@
 extends Node2D
 
 const TREE = preload("uid://dmm4swah48bni")
-const APPLE = preload("uid://cjmjug2st1epe")
 const MUSHROOM = preload("uid://dp0jup6ldv21j")
 const HAY = preload("uid://guw5y7sqwlhh")
 
 var playing: bool = false
+@export var difficulty = 400
 
 var nextTreePos: int = 1500
-var nextApplePos: int = 1800
 var nextMushroomPos: int = 3000
 var nextHayPos: int = 4000
 
@@ -26,17 +25,22 @@ var lastSlingPos: Vector2 = Vector2.ZERO
 func _ready() -> void:
 	$ParallaxBackground.visible = true
 	
-	if Global.runs == 0:
-		$Title.show()
-		$Shop.hide()
+	if Global.runs > 0:
+		$Hint.hide()
 	
-	$Title.show()
-	$Shop.hide()
+	if Global.high_score > 3000:
+		$Flag.global_position.x = Global.high_score
+		$Flag/Label.text = str(clamp(int(floor(Global.high_score/100)), 0, 99999999999999999)) + "yds"
 
 
 func _process(delta: float) -> void:
 	# Apple counter update
 	$UI/AppleBasket/AppleCount.text = str(Global.apples)
+	
+	# High score
+	if $Player.global_position.x > Global.high_score:
+		Global.high_score = floor($Player.global_position.x)
+	$UI/HighScoreLabel.text = "High Score: " + str(clamp(int(floor(Global.high_score/100)), 0, 99999999999999999)) + "yds"
 	
 	# Tree spawning
 	if $Player.global_position.x + 6000 > nextTreePos:
@@ -55,29 +59,21 @@ func _process(delta: float) -> void:
 		
 		nextTreePos += randi_range(treeRange.x, treeRange.y)
 	
-	# Apple spawning
-	if $Player.global_position.x + 6000 > nextApplePos:
-		var newApple = APPLE.instantiate()
-		newApple.global_position = Vector2(nextApplePos, randi_range(-500, -20))
-		add_child(newApple)
-		
-		nextApplePos += randi_range(appleRange.x + appleRange.x*$Player.global_position.x/20000, appleRange.y + appleRange.y*$Player.global_position.x/20000)
-	
 	# Mushroom spawning
 	if $Player.global_position.x + 6000 > nextMushroomPos:
 		var newMushroom = MUSHROOM.instantiate()
 		newMushroom.global_position = Vector2(nextMushroomPos, 0)
 		add_child(newMushroom)
 		
-		nextMushroomPos += randi_range(mushroomRange.x + mushroomRange.x*$Player.global_position.x/20000, mushroomRange.y + mushroomRange.y*$Player.global_position.x/20000)
+		nextMushroomPos += randi_range(mushroomRange.x + mushroomRange.x*$Player.global_position.x/100/difficulty, mushroomRange.y + mushroomRange.y*$Player.global_position.x/20000)
 	
 	# Hay spawning
-	if $Player.global_position.x + 6000 > nextHayPos:
-		var newHay = HAY.instantiate()
-		newHay.global_position = Vector2(nextHayPos, 0)
-		add_child(newHay)
-		
-		nextHayPos += randi_range(hayRange.x + hayRange.x*$Player.global_position.x/20000, hayRange.y + hayRange.y*$Player.global_position.x/20000)
+	#if $Player.global_position.x + 6000 > nextHayPos:
+		#var newHay = HAY.instantiate()
+		#newHay.global_position = Vector2(nextHayPos, 0)
+		#add_child(newHay)
+		#
+		#nextHayPos += randi_range(hayRange.x + hayRange.x*$Player.global_position.x/20000, hayRange.y + hayRange.y*$Player.global_position.x/20000)
 	
 	# Camera scales
 	if playing:

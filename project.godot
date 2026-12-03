@@ -18,6 +18,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 Global="*uid://dgtl6osjrkyvs"
 AudioManager="*uid://c4x20nj62eysd"
+SceneTransition="*uid://b2gjratm8it5h"
 
 [display]
 
