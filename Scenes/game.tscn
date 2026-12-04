@@ -6,15 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://o63m7di75wb3" path="res://Art/sky.svg" id="3_wowpa"]
 [ext_resource type="Texture2D" uid="uid://du1ev0gqn0gig" path="res://Art/mountain.svg" id="4_i6g32"]
 [ext_resource type="Texture2D" uid="uid://cysssc8jblmvg" path="res://Art/midground.svg" id="5_1l0tm"]
-[ext_resource type="Script" uid="uid://dae8ocyswowhi" path="res://Scripts/shop.gd" id="6_ldgsr"]
-[ext_resource type="Texture2D" uid="uid://ch2gk8jgbw03j" path="res://Art/hint-nine.svg" id="7_o5yvi"]
 [ext_resource type="Texture2D" uid="uid://cwrphlqx1cc0" path="res://Art/title.svg" id="8_h4fw4"]
-[ext_resource type="Texture2D" uid="uid://bpkjvwqnuq47k" path="res://Art/apple.svg" id="8_rfjv2"]
-[ext_resource type="Texture2D" uid="uid://ce5yp0r4x3mkd" path="res://Art/mushroom-down.svg" id="8_v158k"]
-[ext_resource type="Texture2D" uid="uid://d0axg5vg3avpk" path="res://Art/spring.svg" id="9_o5yvi"]
-[ext_resource type="Texture2D" uid="uid://chag3cayr0eeo" path="res://Art/slingshot.svg" id="10_rku1e"]
+[ext_resource type="Texture2D" uid="uid://dhphx2w6to41g" path="res://Art/mouse.svg" id="11_rku1e"]
 [ext_resource type="Texture2D" uid="uid://bg8nb6enjnvnk" path="res://Art/post.svg" id="12_nnt18"]
-[ext_resource type="Texture2D" uid="uid://b5xn6xirk673a" path="res://Art/arrow.svg" id="13_85qyi"]
 [ext_resource type="LabelSettings" uid="uid://dd3op7crjqqqt" path="res://label_settings_main.tres" id="13_nb51f"]
 [ext_resource type="Texture2D" uid="uid://baq2lt6tp8erg" path="res://Art/flag.svg" id="14_1phco"]
 [ext_resource type="FontFile" uid="uid://dixj13cvelys4" path="res://CherryBombOne-Regular.ttf" id="18_iivbl"]
@@ -23,12 +17,6 @@
 font = ExtResource("18_iivbl")
 font_size = 40
 outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_5otaf"]
-font_size = 30
-
-[sub_resource type="LabelSettings" id="LabelSettings_5m4o7"]
-font_size = 250
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5m4o7"]
 size = Vector2(68, 66)
@@ -47,9 +35,8 @@ size = Vector2(1600, 100)
 [node name="Game" type="Node2D" unique_id=945678787]
 script = ExtResource("1_wrm1d")
 treeRange = Vector2(300, 2000)
-appleRange = Vector2(300, 600)
-mushroomRange = Vector2(500, 2000)
-hayRange = Vector2(800, 5000)
+mushroomRange = Vector2(1000, 4000)
+cloudRange = Vector2(500, 1000)
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1392010440]
 visible = false
@@ -92,85 +79,6 @@ rotation = 0.39189768
 text = "pull back and launch"
 label_settings = SubResource("LabelSettings_2be5u")
 
-[node name="Shop" type="Node2D" parent="." unique_id=1197124685]
-visible = false
-script = ExtResource("6_ldgsr")
-
-[node name="HintRect" type="NinePatchRect" parent="Shop" unique_id=1828560553]
-visible = false
-offset_left = 272.00003
-offset_top = -118.99999
-offset_right = 3434.9995
-offset_bottom = 381.99982
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("7_o5yvi")
-region_rect = Rect2(0, 0, 348, 348)
-patch_margin_left = 164
-patch_margin_top = 164
-patch_margin_right = 164
-patch_margin_bottom = 162
-
-[node name="Hint" type="Label" parent="Shop" unique_id=1556896036]
-visible = false
-offset_left = 296.0
-offset_top = -100.0
-offset_right = 880.0
-offset_bottom = -42.0
-text = "Hint"
-label_settings = SubResource("LabelSettings_5otaf")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Cost" type="NinePatchRect" parent="Shop" unique_id=1886709031]
-visible = false
-offset_left = 180.0
-offset_top = -380.0
-offset_right = 899.99994
-offset_bottom = -54.0
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("7_o5yvi")
-region_rect = Rect2(0, 0, 348, 348)
-patch_margin_left = 164
-patch_margin_top = 164
-patch_margin_right = 164
-patch_margin_bottom = 162
-
-[node name="Label" type="Label" parent="Shop/Cost" unique_id=72031998]
-layout_mode = 0
-offset_left = 214.99997
-offset_top = -19.999996
-offset_right = 650.0
-offset_bottom = 322.0
-text = "0"
-label_settings = SubResource("LabelSettings_5m4o7")
-horizontal_alignment = 1
-
-[node name="Apple" type="Sprite2D" parent="Shop/Cost" unique_id=390622469]
-position = Vector2(169.99997, 160.00005)
-scale = Vector2(2.9824533, 2.9824536)
-texture = ExtResource("8_rfjv2")
-
-[node name="SlamStrength" type="TextureButton" parent="Shop" unique_id=1032420891]
-offset_left = 201.0
-offset_top = -539.0
-offset_right = 299.0
-offset_bottom = -391.0
-texture_normal = ExtResource("8_v158k")
-
-[node name="Bounciness" type="TextureButton" parent="Shop" unique_id=891240654]
-offset_left = 392.99997
-offset_top = -540.0
-offset_right = 515.0
-offset_bottom = -389.0
-texture_normal = ExtResource("9_o5yvi")
-
-[node name="Slingshot" type="TextureButton" parent="Shop" unique_id=804418462]
-offset_left = 613.0
-offset_top = -540.0
-offset_right = 771.0
-offset_bottom = -389.0
-texture_normal = ExtResource("10_rku1e")
-
 [node name="Objects" type="Node" parent="." unique_id=353849563]
 
 [node name="Slingshot" type="Node2D" parent="." unique_id=1470963529]
@@ -199,11 +107,6 @@ default_color = Color(0.827451, 0.5058824, 0.22745098, 1)
 joint_mode = 2
 begin_cap_mode = 2
 end_cap_mode = 2
-
-[node name="Arrow" type="Sprite2D" parent="Slingshot" unique_id=341429663]
-position = Vector2(-119, -611)
-scale = Vector2(0.40384614, 0.40384614)
-texture = ExtResource("13_85qyi")
 
 [node name="Player" parent="." unique_id=1957077947 instance=ExtResource("1_qxrlw")]
 z_index = 1
@@ -661,14 +564,15 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SlamCooldownBar" type="TextureProgressBar" parent="UI" unique_id=1119095353]
+modulate = Color(1, 1, 1, 0.41568628)
 offset_left = 8.0
-offset_top = 492.0
-offset_right = 106.0
-offset_bottom = 640.0
+offset_top = 459.0
+offset_right = 111.0
+offset_bottom = 642.0
 step = 0.01
 value = 100.0
-fill_mode = 2
-texture_progress = ExtResource("8_v158k")
+fill_mode = 3
+texture_progress = ExtResource("11_rku1e")
 
 [node name="Flag" type="Sprite2D" parent="." unique_id=3972567]
 position = Vector2(-531, -80)
@@ -682,14 +586,5 @@ offset_bottom = -85.0
 text = "0yds"
 label_settings = ExtResource("13_nb51f")
 
-[connection signal="mouse_entered" from="Shop/SlamStrength" to="Shop" method="_on_slam_strength_mouse_entered"]
-[connection signal="mouse_exited" from="Shop/SlamStrength" to="Shop" method="_on_slam_strength_mouse_exited"]
-[connection signal="pressed" from="Shop/SlamStrength" to="Shop" method="_on_slam_strength_pressed"]
-[connection signal="mouse_entered" from="Shop/Bounciness" to="Shop" method="_on_bounciness_mouse_entered"]
-[connection signal="mouse_exited" from="Shop/Bounciness" to="Shop" method="_on_bounciness_mouse_exited"]
-[connection signal="pressed" from="Shop/Bounciness" to="Shop" method="_on_bounciness_pressed"]
-[connection signal="mouse_entered" from="Shop/Slingshot" to="Shop" method="_on_slingshot_mouse_entered"]
-[connection signal="mouse_exited" from="Shop/Slingshot" to="Shop" method="_on_slingshot_mouse_exited"]
-[connection signal="pressed" from="Shop/Slingshot" to="Shop" method="_on_slingshot_pressed"]
 [connection signal="mouse_entered" from="Slingshot/StartArea" to="." method="_on_start_area_mouse_entered"]
 [connection signal="mouse_exited" from="Slingshot/StartArea" to="." method="_on_start_area_mouse_exited"]

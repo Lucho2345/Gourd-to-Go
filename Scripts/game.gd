@@ -2,19 +2,20 @@ extends Node2D
 
 const TREE = preload("uid://dmm4swah48bni")
 const MUSHROOM = preload("uid://dp0jup6ldv21j")
-const HAY = preload("uid://guw5y7sqwlhh")
+const CLOUD = preload("uid://bmmrvn5dvjrb3")
 
 var playing: bool = false
-@export var difficulty = 400
+@export var difficulty: int = 400
+
+var frame: int = 0
 
 var nextTreePos: int = 1500
 var nextMushroomPos: int = 3000
-var nextHayPos: int = 4000
+var nextCloudPos: int = 4000
 
-@export var treeRange = Vector2(0, 100)
-@export var appleRange = Vector2(0, 100)
-@export var mushroomRange = Vector2(0, 100)
-@export var hayRange = Vector2(0, 100)
+@export var treeRange: Vector2 = Vector2(0, 100)
+@export var mushroomRange: Vector2 = Vector2(0, 100)
+@export var cloudRange: Vector2 = Vector2(0, 100)
 
 var mouseInStart: bool = false
 var slinging: bool = false
@@ -34,6 +35,11 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	frame += 1
+	
+	if !playing:
+		$Player.slam_cooldown = 1500
+	
 	# Apple counter update
 	$UI/AppleBasket/AppleCount.text = str(Global.apples)
 	
@@ -65,15 +71,15 @@ func _process(delta: float) -> void:
 		newMushroom.global_position = Vector2(nextMushroomPos, 0)
 		add_child(newMushroom)
 		
-		nextMushroomPos += randi_range(mushroomRange.x + mushroomRange.x*$Player.global_position.x/100/difficulty, mushroomRange.y + mushroomRange.y*$Player.global_position.x/20000)
+		nextMushroomPos += randi_range(mushroomRange.x + mushroomRange.x*$Player.global_position.x/100/difficulty, mushroomRange.y + mushroomRange.y*$Player.global_position.x/100/difficulty)
 	
-	# Hay spawning
-	#if $Player.global_position.x + 6000 > nextHayPos:
-		#var newHay = HAY.instantiate()
-		#newHay.global_position = Vector2(nextHayPos, 0)
-		#add_child(newHay)
-		#
-		#nextHayPos += randi_range(hayRange.x + hayRange.x*$Player.global_position.x/20000, hayRange.y + hayRange.y*$Player.global_position.x/20000)
+	# Cloud spawning
+	if $Player.global_position.x + 6000 > nextCloudPos:
+		var newCloud = CLOUD.instantiate()
+		newCloud.global_position = Vector2(nextCloudPos, randi_range(-1200, -500))
+		add_child(newCloud)
+		
+		nextCloudPos += randi_range(cloudRange.x + cloudRange.x*$Player.global_position.x/100/difficulty, cloudRange.y + cloudRange.y*$Player.global_position.x/100/difficulty)
 	
 	# Camera scales
 	if playing:
@@ -102,8 +108,9 @@ func _process(delta: float) -> void:
 	# ---- Slingshot ---- #
 	#   ---------------   #
 	if slinging:
-		if (lastSlingPos - $Player.global_position).length() > 1:
+		if (lastSlingPos - $Player.global_position).length() > 1 and frame % 3 == 0:
 			AudioManager.get_node("Pull").volume_db = clamp(($Slingshot/StartArea.global_position - $Player.global_position).length(), 0, 10) - 20
+			AudioManager.get_node("Pull").pitch_scale = clamp(($Slingshot/StartArea.global_position - $Player.global_position).length()/20, 0, 0.6) + 0.4
 			AudioManager.get_node("Pull").play()
 		lastSlingPos = $Player.global_position
 		

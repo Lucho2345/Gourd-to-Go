@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ch2gk8jgbw03j"
-path="res://.godot/imported/hint-nine.svg-e06255cd461cc514e782c8fb45cf7f8f.ctex"
+uid="uid://crmb01mus6tr3"
+path="res://.godot/imported/cloud.svg-021c73b0672b676a3aea6c38bcdd35cf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/hint-nine.svg"
-dest_files=["res://.godot/imported/hint-nine.svg-e06255cd461cc514e782c8fb45cf7f8f.ctex"]
+source_file="res://Art/cloud.svg"
+dest_files=["res://.godot/imported/cloud.svg-021c73b0672b676a3aea6c38bcdd35cf.ctex"]
 
 [params]
 
@@ -38,6 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=6.0
+svg/scale=1.0
 editor/scale_with_editor_scale=false
 editor/convert_colors_with_editor_theme=false

@@ -25,7 +25,6 @@ SceneTransition="*uid://b2gjratm8it5h"
 window/size/initial_position_type=3
 window/size/initial_screen=1
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [input]
 

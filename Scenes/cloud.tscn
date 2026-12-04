@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bmmrvn5dvjrb3"]
+
+[ext_resource type="Script" uid="uid://cuc04kyvd7r5" path="res://Scripts/cloud.gd" id="1_8hs1w"]
+[ext_resource type="Texture2D" uid="uid://crmb01mus6tr3" path="res://Art/cloud.svg" id="2_u17if"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2be5u"]
+radius = 100.0
+height = 292.0
+
+[node name="Cloud" type="Node2D" unique_id=682728228]
+script = ExtResource("1_8hs1w")
+metadata/mushroom = true
+
+[node name="Cloud" type="Sprite2D" parent="." unique_id=755312898]
+texture = ExtResource("2_u17if")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1059186904]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1219128980]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_2be5u")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

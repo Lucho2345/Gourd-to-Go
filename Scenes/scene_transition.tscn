@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bgqhddqgxwg7q" path="res://Scripts/scene_transition.gd" id="1_p20ff"]
 [ext_resource type="Texture2D" uid="uid://b302fus2nqj1t" path="res://Art/pumpkin-transition.svg" id="2_vin40"]
+[ext_resource type="AudioStream" uid="uid://bgbj274aoqx1x" path="res://Audio/transition1.mp3" id="3_sd3nk"]
+[ext_resource type="AudioStream" uid="uid://cxr2vvfnkjh8h" path="res://Audio/transition2.mp3" id="4_6nemr"]
 
 [sub_resource type="Animation" id="Animation_uxkqg"]
 resource_name = "RESET"
@@ -185,3 +187,9 @@ metadata/_edit_use_anchors_ = true
 [node name="Pumpkin" type="Sprite2D" parent="." unique_id=109525038]
 position = Vector2(571, -306)
 texture = ExtResource("2_vin40")
+
+[node name="Transition1" type="AudioStreamPlayer" parent="." unique_id=1879417572]
+stream = ExtResource("3_sd3nk")
+
+[node name="Transition2" type="AudioStreamPlayer" parent="." unique_id=2053058637]
+stream = ExtResource("4_6nemr")

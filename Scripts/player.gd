@@ -16,7 +16,15 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	slam_cooldown -= clamp(global_position.x - x_last, 0, 100)
+	# Limit velocity to 2500
+	if linear_velocity.x > 2500:
+		linear_velocity.x = 2500
+	
+	# Limit height kinda
+	if global_position.y > 2000:
+		linear_velocity.y *= 0.95
+	
+	slam_cooldown -= clamp(global_position.x - x_last, 0, 20)
 	x_last = global_position.x
 	get_parent().get_node("UI/SlamCooldownBar").value = slam_cooldown_max - slam_cooldown
 	
