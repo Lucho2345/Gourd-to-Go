@@ -19,6 +19,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 Global="*uid://dgtl6osjrkyvs"
 AudioManager="*uid://c4x20nj62eysd"
 SceneTransition="*uid://b2gjratm8it5h"
+SaveManager="*uid://cwqmj3bxtcaq6"
 
 [display]
 
@@ -45,6 +46,7 @@ click={
 [physics]
 
 3d/physics_engine="Jolt Physics"
+2d/sleep_threshold_angular=0.2792526803190927
 
 [rendering]
 

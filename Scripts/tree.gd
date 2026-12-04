@@ -9,8 +9,3 @@ func _ready() -> void:
 			var newApple = APPLE.instantiate()
 			newApple.position = appleSpawn.position + Vector2(randi_range(-20, 20), randi_range(-20, 20))
 			add_child(newApple)
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

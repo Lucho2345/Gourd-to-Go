@@ -36,24 +36,30 @@ func _process(delta: float) -> void:
 		
 		AudioManager.get_node("Slam").play()
 	
-	if linear_velocity.length() < 3 and !get_parent().slinging:
+	if linear_velocity.length() < 15 and !get_parent().slinging:
 		time_since_last_move += delta
 	else:
 		time_since_last_move = 0.0
 	
-	# If the player stops, reset the game
 	if global_position.x < -200:
 		global_position = Vector2(0, -130)
 		linear_velocity = Vector2.ZERO
 		freeze = true
 		rotation = 0
-	if  ((time_since_last_move > 0.5 and !get_parent().slinging and global_position != Vector2(0, -130)) or global_position.y > 100) and !lost:
+	
+	# If the player stops, reset the game and save game
+	if  ((time_since_last_move > 0.2 and !get_parent().slinging and global_position != Vector2(0, -130)) or global_position.y > 100) and !lost:
 		lost = true
 		SceneTransition.change_scene("Restart")
 		if owner.playing:
 			Global.runs += 1
+		
+		SaveManager.data["runs"] = Global.runs
+		SaveManager.data["high_score"] = Global.high_score
+		SaveManager.data["apples"] = Global.apples
+		SaveManager.save_game()
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	last_speed = linear_velocity.length()
 
 func _on_body_entered(body: Node) -> void:

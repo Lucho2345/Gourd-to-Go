@@ -18,7 +18,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-1148, 0)]
+"values": [Vector2(-1152, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -57,7 +57,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(-3, 1),
 "update": 0,
-"values": [Vector2(-1148, 0), Vector2(0, 0)]
+"values": [Vector2(-1152, 0), Vector2(0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -99,41 +99,41 @@ libraries/ = SubResource("AnimationLibrary_65ue4")
 
 [node name="LeftBars" type="Node2D" parent="." unique_id=518936483]
 modulate = Color(1, 0.43481088, 0.36613947, 1)
-position = Vector2(-1148, 0)
+position = Vector2(-1152, 0)
 metadata/_edit_group_ = true
 
 [node name="ColorRect" type="ColorRect" parent="LeftBars" unique_id=780055238]
-offset_right = 1148.0
+offset_right = 1152.0
 offset_bottom = 54.0
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect2" type="ColorRect" parent="LeftBars" unique_id=693623581]
 offset_top = 108.0
-offset_right = 1148.0
+offset_right = 1152.0
 offset_bottom = 162.0
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect3" type="ColorRect" parent="LeftBars" unique_id=385826693]
 offset_top = 216.0
-offset_right = 1148.0
+offset_right = 1152.0
 offset_bottom = 270.0
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect4" type="ColorRect" parent="LeftBars" unique_id=196695166]
 offset_top = 324.0
-offset_right = 1148.0
+offset_right = 1152.0
 offset_bottom = 378.0
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect5" type="ColorRect" parent="LeftBars" unique_id=1693713094]
 offset_top = 432.0
-offset_right = 1148.0
+offset_right = 1152.0
 offset_bottom = 486.0
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect6" type="ColorRect" parent="LeftBars" unique_id=1697639309]
 offset_top = 540.0
-offset_right = 1148.0
+offset_right = 1152.0
 offset_bottom = 594.0
 metadata/_edit_use_anchors_ = true
 
@@ -144,42 +144,42 @@ metadata/_edit_group_ = true
 
 [node name="ColorRect" type="ColorRect" parent="RightBars" unique_id=326047195]
 offset_top = 54.0
-offset_right = 1148.0
+offset_right = 1152.0
 offset_bottom = 108.0
 color = Color(0.7919991, 0.79199916, 0.7919991, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect2" type="ColorRect" parent="RightBars" unique_id=1546319723]
 offset_top = 162.0
-offset_right = 1148.0
+offset_right = 1152.0
 offset_bottom = 216.0
 color = Color(0.7919991, 0.79199916, 0.7919991, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect3" type="ColorRect" parent="RightBars" unique_id=1107965102]
 offset_top = 270.0
-offset_right = 1148.0
+offset_right = 1152.0
 offset_bottom = 324.0
 color = Color(0.7919991, 0.79199916, 0.7919991, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect4" type="ColorRect" parent="RightBars" unique_id=1013506653]
 offset_top = 378.0
-offset_right = 1148.0
+offset_right = 1152.0
 offset_bottom = 432.0
 color = Color(0.7919991, 0.79199916, 0.7919991, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect5" type="ColorRect" parent="RightBars" unique_id=1835580164]
 offset_top = 486.0
-offset_right = 1148.0
+offset_right = 1152.0
 offset_bottom = 540.0
 color = Color(0.7919991, 0.79199916, 0.7919991, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect6" type="ColorRect" parent="RightBars" unique_id=1539124899]
 offset_top = 594.0
-offset_right = 1148.0
+offset_right = 1152.0
 offset_bottom = 648.0
 color = Color(0.7919991, 0.79199916, 0.7919991, 1)
 metadata/_edit_use_anchors_ = true

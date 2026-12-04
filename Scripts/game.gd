@@ -29,12 +29,20 @@ func _ready() -> void:
 	if Global.runs > 0:
 		$Hint.hide()
 	
+	SaveManager.load_game()
+	Global.runs = SaveManager.data["runs"]
+	Global.high_score = SaveManager.data["high_score"]
+	Global.apples = SaveManager.data["apples"]
+	
 	if Global.high_score > 3000:
 		$Flag.global_position.x = Global.high_score
-		$Flag/Label.text = str(clamp(int(floor(Global.high_score/100)), 0, 99999999999999999)) + "yds"
+		$Flag/Label.text = str(clamp(int(floor(float(Global.high_score)/100)), 0, 99999999999999999)) + "yds"
+	
+	$Slingshot/RunLabel.text = "Run " + str(Global.runs + 1)
+	
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	frame += 1
 	
 	if !playing:
@@ -46,7 +54,7 @@ func _process(delta: float) -> void:
 	# High score
 	if $Player.global_position.x > Global.high_score:
 		Global.high_score = floor($Player.global_position.x)
-	$UI/HighScoreLabel.text = "High Score: " + str(clamp(int(floor(Global.high_score/100)), 0, 99999999999999999)) + "yds"
+	$UI/HighScoreLabel.text = "High Score: " + str(clamp(int(floor(Global.high_score/100.0)), 0, 99999999999999999)) + "yds"
 	
 	# Tree spawning
 	if $Player.global_position.x + 6000 > nextTreePos:
@@ -63,7 +71,7 @@ func _process(delta: float) -> void:
 		
 		add_child(newTree)
 		
-		nextTreePos += randi_range(treeRange.x, treeRange.y)
+		nextTreePos += randi_range(int(treeRange.x), int(treeRange.y))
 	
 	# Mushroom spawning
 	if $Player.global_position.x + 6000 > nextMushroomPos:

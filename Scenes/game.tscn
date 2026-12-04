@@ -25,6 +25,11 @@ size = Vector2(68, 66)
 _data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.5), 0.0, 0.0, 0, 0]
 point_count = 3
 
+[sub_resource type="LabelSettings" id="LabelSettings_5otaf"]
+font = ExtResource("18_iivbl")
+font_size = 22
+font_color = Color(0.43, 0.29469335, 0.17630002, 1)
+
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qxrlw"]
 friction = 0.4
 bounce = 0.1
@@ -91,6 +96,7 @@ shape = SubResource("RectangleShape2D_5m4o7")
 
 [node name="LeftPost" type="Sprite2D" parent="Slingshot" unique_id=525171229]
 modulate = Color(0.5155648, 0.35296896, 0.2126309, 1)
+z_index = -1
 position = Vector2(-120, -79)
 texture = ExtResource("12_nnt18")
 
@@ -107,6 +113,16 @@ default_color = Color(0.827451, 0.5058824, 0.22745098, 1)
 joint_mode = 2
 begin_cap_mode = 2
 end_cap_mode = 2
+
+[node name="RunLabel" type="Label" parent="Slingshot" unique_id=1996558572]
+z_index = -1
+offset_left = -139.0
+offset_top = -4.0
+offset_right = -46.56578
+offset_bottom = 29.0
+rotation = -1.5707964
+text = "Run 1"
+label_settings = SubResource("LabelSettings_5otaf")
 
 [node name="Player" parent="." unique_id=1957077947 instance=ExtResource("1_qxrlw")]
 z_index = 1
